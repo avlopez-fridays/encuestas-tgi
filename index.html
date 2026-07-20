@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TGI Fridays Encuestas</title>
+
+<style>
+body{
+font-family: Arial, sans-serif;
+background:#000;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+text-align:center;
+padding:20px;
+}
+
+.container{
+max-width:600px;
+}
+
+h1{
+color:#e30613;
+}
+
+p{
+font-size:18px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container" id="contenido">
+<h1>TGI Fridays</h1>
+<p>Validando acceso...</p>
+</div>
+
+<script>
+
+const forms = {
+"4":"https://forms.office.com/Pages/ResponsePage.aspx?id=fuJTqFcPkkqcpUM8q0alfV7EYH8BtDBHsg0DKDAyU_VUOUNNRjk1U0RYN0cwRjJJQUc0UkM4WjNBRi4u",
+"5":"https://forms.office.com/Pages/ResponsePage.aspx?id=fuJTqFcPkkqcpUM8q0alfV7EYH8BtDBHsg0DKDAyU_VUQU1PMDdMMlAzUUhUSVlUNEVEWVE1TFNTWC4u",
+"12":"https://forms.office.com/Pages/ResponsePage.aspx?id=fuJTqFcPkkqcpUM8q0alfV7EYH8BtDBHsg0DKDAyU_VURUpaMU5KOUoyNzBHV0ZVNVNGUlJKMTRZRi4u"
+};
+
+const params=new URLSearchParams(window.location.search);
+const cia=params.get("cia");
+
+if(!cia || !forms[cia]){
+document.getElementById("contenido").innerHTML=
+"<h1>TGI Fridays</h1><p>Sucursal no válida.</p>";
+}
+else{
+
+const clave="tgi_"+cia;
+const ultima=localStorage.getItem(clave);
+
+if(ultima){
+
+const diferencia=(Date.now()-parseInt(ultima))/1000/60/60;
+
+if(diferencia<72){
+
+document.getElementById("contenido").innerHTML=
+`
+<h1>¡Gracias por tu visita!</h1>
+<p>
+Ya registraste una encuesta recientemente.
+<br><br>
+Podrás participar nuevamente después de 72 horas.
+</p>
+`;
+
+}else{
+
+localStorage.setItem(clave,Date.now());
+window.location.href=forms[cia];
+
+}
+
+}else{
+
+localStorage.setItem(clave,Date.now());
+window.location.href=forms[cia];
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
